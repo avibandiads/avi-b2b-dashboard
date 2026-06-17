@@ -134,17 +134,47 @@ need the Closer column — those already work.)
 
 ---
 
-## 4. Make it a real website (optional, ~5 minutes)
+## 4. Make it yours — your GitHub + your Render (the real website)
 
-To get a shareable URL instead of `localhost`, deploy it free on
-**[Render](https://render.com)** (same host Oscar uses):
+This project is yours to own end to end: your GitHub repo, your Render account,
+your Facebook credentials. Nothing depends on Oscar's accounts. Here's the full
+handoff, ~10 minutes.
 
-1. Push this folder to a GitHub repo (Oscar can do this for you, or see below).
-2. On Render: **New → Web Service** → connect the repo.
+### 4a. Put it on your own GitHub
+
+The folder is already a git repo with one commit, so you just point it at a repo
+you create:
+
+1. On [github.com](https://github.com), create a new **empty** repo (no README),
+   e.g. `avi-b2b-dashboard`. Keep it **Private** — that's fine, Render can still
+   read it.
+2. In a terminal inside this folder, run (swap in your username):
+
+   ```bash
+   git remote add origin https://github.com/<your-username>/avi-b2b-dashboard.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+Your `.env` (with your token) is git-ignored, so it never gets uploaded. Good.
+
+### 4b. Deploy it free on Render (same host RoofIgnite uses)
+
+1. Sign up at [render.com](https://render.com) and connect your GitHub.
+2. **New → Web Service** → pick your `avi-b2b-dashboard` repo.
 3. Settings: **Build Command** `npm install`, **Start Command** `npm start`.
-4. Under **Environment**, add the same variables from your `.env`
-   (`META_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID`). Render sets `PORT` automatically.
-5. Deploy. You'll get a URL like `https://avi-b2b-dashboard.onrender.com`.
+   (Free instance type is fine.)
+4. Under **Environment**, add the same variables from your `.env`:
+   `META_ACCESS_TOKEN` and `META_AD_ACCOUNT_ID`. Render sets `PORT` for you.
+5. **Create Web Service.** In ~2 minutes you get a live URL like
+   `https://avi-b2b-dashboard.onrender.com`.
+
+From now on, every time you `git push`, Render auto-redeploys. You own the whole
+pipeline.
+
+> Note: Render's free tier sleeps after inactivity, so the first load after a
+> while takes ~30 seconds to wake up. Upgrading the instance (or hitting it on a
+> schedule) keeps it warm — not needed to start.
 
 ---
 
