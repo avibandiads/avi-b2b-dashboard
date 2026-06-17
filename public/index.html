@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2B Monthly Stats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <strong id="brand">B2B Monthly Stats</strong>
+      <span id="status" class="status"></span>
+    </div>
+    <div class="topbar-right">
+      <span id="adspend-badge" class="badge"></span>
+      <button id="refresh">↻ Sync now</button>
+    </div>
+  </header>
+
+  <div id="error" class="error" hidden></div>
+
+  <div class="table-wrap">
+    <table class="b2b-stats-table" id="stats-table">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Drill-down side panel -->
+  <div id="drill-overlay" class="drill-overlay" hidden></div>
+  <aside id="drill-panel" class="drill-panel" hidden>
+    <div class="drill-head">
+      <div>
+        <div id="drill-title" class="drill-title"></div>
+        <div id="drill-sub" class="drill-sub"></div>
+      </div>
+      <button id="drill-close" class="drill-close">×</button>
+    </div>
+    <div id="drill-body" class="drill-body"></div>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

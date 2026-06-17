@@ -1,0 +1,16 @@
+{
+  "name": "avi-b2b-dashboard",
+  "version": "1.0.0",
+  "description": "B2B Monthly Stats dashboard — funnel + ad metrics from the B2B Sales Tracker (Google Sheet) and live Meta ad spend. Top-to-bottom month/week/day breakdown with KPI threshold coloring.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
